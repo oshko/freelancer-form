@@ -45,3 +45,41 @@ function freeLancerRowComp(candidates) {
 }
 
 //freelancers
+
+function freeLancerTable(){
+  const $table = document.createElement("table");
+  $table.innerHTML = `
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Occupation</th>
+      <th>Rate</th>
+    </tr>
+  </thead>
+  `;
+// table body 
+const $tableBody = document.createElement("tbody");
+
+// all the freelancers to generate table rows
+const $rows = freeLancers.map(freeLancerRowComp);
+
+// then add rows into table body
+$tableBody.replaceChildren(...$rows);
+
+// creating table based on data rows
+  $table.appendChild($tableBody);
+  return $table;
+
+}
+
+//Render
+
+function render() {
+  const $app = document.querySelector("#app");
+  $app.innerHTML = `
+  <h2>Average rate of Freelancers are: ${averageRateOfFreelancers}</h2>
+  `;
+  $app.appendChild(freeLancerTable());
+}
+
+render(); 
